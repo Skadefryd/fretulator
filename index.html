@@ -1,597 +1,1146 @@
-<html lang="no" prefix="og: http://ogp.me/ns#">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta http-equiv="X-UA-Compatible" content="IE=Edge">
-        <title>FRETULATOR</title>
-        <link rel="stylesheet" href="styles/fretulator.css">
-    </head>
-    <body>
-      <div class="header relative">
-        <span><span style="color:red">B A S S</span> F R E T U L A T O R</span>
-        <!--
-          <button style="position:absolute;right:30px;top:0px;" onclick="resetFretulator();">Reset</button>
-        -->
-      </div>
-      <div class="fretboardwrapper xshownotes fretnotes bg-highlight" style="padding:40px 0">
-        <div class="line" style="width:1080px;margin:0 auto">
-          <div class="unit stringtuner" style="margin-top:20px;">
-            <select class="js_stringtuning st1" id="string1tuning" data-value="string1">
-              <option value="1">C</option>
-              <option value="2">C#</option>
-              <option value="3">D</option>
-              <option value="4">D#</option>
-              <option value="5">E</option>
-              <option value="6">F</option>
-              <option value="7">F#</option>
-              <option value="8" selected="selected">G</option>
-              <option value="9">G#</option>
-              <option value="10">A</option>
-              <option value="11">A#</option>
-              <option value="12">H</option>
-            </select>
-            <select class="js_stringtuning st2" id="string2tuning" data-value="string2">
-              <option value="1">C</option>
-              <option value="2">C#</option>
-              <option value="3" selected="selected">D</option>
-              <option value="4">D#</option>
-              <option value="5">E</option>
-              <option value="6">F</option>
-              <option value="7">F#</option>
-              <option value="8">G</option>
-              <option value="9">G#</option>
-              <option value="10">A</option>
-              <option value="11">A#</option>
-              <option value="12">H</option>
-            </select>
-            <select class="js_stringtuning st3" id="string3tuning" data-value="string3">
-              <option value="1">C</option>
-              <option value="2">C#</option>
-              <option value="3">D</option>
-              <option value="4">D#</option>
-              <option value="5">E</option>
-              <option value="6">F</option>
-              <option value="7">F#</option>
-              <option value="8">G</option>
-              <option value="9">G#</option>
-              <option value="10" selected="selected">A</option>
-              <option value="11">A#</option>
-              <option value="12">H</option>
-            </select>
-            <select class="js_stringtuning st4" id="string4tuning" data-value="string4">
-              <option value="1">C</option>
-              <option value="2">C#</option>
-              <option value="3">D</option>
-              <option value="4">D#</option>
-              <option value="5" selected="selected">E</option>
-              <option value="6">F</option>
-              <option value="7">F#</option>
-              <option value="8">G</option> 
-              <option value="9">G#</option>
-              <option value="10">A</option>
-              <option value="11">A#</option>
-              <option value="12">H</option>
-            </select>
-          </div>
-          <div class="unit">
-            <div class="line fretdec">
-              <div class="unit">1</div>
-              <div class="unit">2</div>
-              <div class="unit"><div class="fret-dot"></div></div>
-              <div class="unit">4</div>
-              <div class="unit"><div class="fret-dot"></div></div>
-              <div class="unit">6</div>
-              <div class="unit"><div class="fret-dot"></div></div>
-              <div class="unit">8</div>
-              <div class="unit"><div class="fret-dot"></div></div>
-              <div class="unit">10</div>
-              <div class="unit">11</div>
-              <div class="unit"><div class="fret-dot"></div> <div class="fret-dot"></div></div>
-            </div>
-            <div class="fretboard bg-multigrad" style="position:relative">
-      
-              <div id="activeNotes" class="">
-                <div class="line string string1 string-t5">
-                  <div class="unit fret hidden">
-                    <div class="fretted C">C</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted Cs">C#</div> 
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted D">D</div>
-                  </div>
-                  <div class="unit fret hidden"> 
-                    <div class="fretted Ds">D#</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted E">E</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted F">F</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted Fs">F#</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted G">G</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted Gs">G#</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted A">A</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted As">A#</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted H">H</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted C">C</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted Cs">C#</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted D">D</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted Ds">D#</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted E">E</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted F">F</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted Fs">F#</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted G">G</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted Gs">G#</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted A">A</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted As">A#</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted H">H</div>
-                  </div>
-                </div>
-                <div class="line string string2 string-t4">
-                  <div class="unit fret hidden">
-                    <div class="fretted C">C</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted Cs">C#</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted D">D</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted Ds">D#</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted E">E</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted F">F</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted Fs">F#</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted G">G</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted Gs">G#</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted A">A</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted As">A#</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted H">H</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted C">C</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted Cs">C#</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted D">D</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted Ds">D#</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted E">E</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted F">F</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted Fs">F#</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted G">G</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted Gs">G#</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted A">A</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted As">A#</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted H">H</div>
-                  </div>
-                </div>
-                <div class="line string string3 string-t3">
-                  <div class="unit fret hidden">
-                    <div class="fretted C">C</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted Cs">C#</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted D">D</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted Ds">D#</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted E">E</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted F">F</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted Fs">F#</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted G">G</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted Gs">G#</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted A">A</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted As">A#</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted H">H</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted C">C</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted Cs">C#</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted D">D</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted Ds">D#</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted E">E</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted F">F</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted Fs">F#</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted G">G</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted Gs">G#</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted A">A</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted As">A#</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted H">H</div>
-                  </div>
-                </div>
-                <div class="line string string4 string-t2">
-                  <div class="unit fret hidden">
-                    <div class="fretted C">C</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted Cs">C#</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted D">D</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted Ds">D#</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted E">E</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted F">F</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted Fs">F#</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted G">G</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted Gs">G#</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted A">A</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted As">A#</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted H">H</div> 
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted C">C</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted Cs">C#</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted D">D</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted Ds">D#</div>
-                  </div>
-                  <div class="unit fret">
-                    <div class="fretted E">E</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted F">F</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted Fs">F#</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted G">G</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted Gs">G#</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted A">A</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted As">A#</div>
-                  </div>
-                  <div class="unit fret hidden">
-                    <div class="fretted H">H</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div style="clear:both"></div> 
-      </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fretulator — Note Pattern Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #141414; min-height: 100%; }
+  body { font-family: 'IBM Plex Mono', 'Courier New', monospace; color: #d0d0d0; }
+  .skip-link {
+    position: absolute; left: -9999px; top: 4px;
+    background: #fff; color: #000; padding: 6px 12px;
+    font-size: 13px; border-radius: 3px; z-index: 9999;
+  }
+  .skip-link:focus { left: 4px; }
+</style>
+</head>
+<body>
 
-      <div class="page">
-        <div class="panel notes" style="width:460px;margin:30px auto;">
-          <div class="inner bg-panel1">
-            <div class="bd relative" style="padding: 0 0 17px 0 ">
-              <h2 class="panel-title">INDIVIDUAL  NOTES</h2>
-              <div style="text-align:center">
-                <div class="active-notes" style="inline-block">
-                  <div class="slide-wrap C">
-                  <div class="slide-check">  
-                    <input type="checkbox" value="C" id="C" name="check" />
-                    <label for="C"></label>
-                  </div>
-                  <span class="indicator">C</span>
-                </div>
-                <div class="slide-wrap Cs">
-                  <div class="slide-check">
-                    <input type="checkbox" value="Cs" id="Cs" name="check" />
-                    <label for="Cs"></label>
-                  </div>
-                  <span class="indicator">C#</span>
-                </div>
-                <div class="slide-wrap D">
-                  <div class="slide-check">
-                    <input type="checkbox" value="D" id="D" name="check" />
-                    <label for="D"></label>
-                  </div>
-                  <span class="indicator">D</span>
-                </div>
-                <div class="slide-wrap Ds">
-                  <div class="slide-check">
-                    <input type="checkbox" value="Ds" id="Ds" name="check" />
-                    <label for="Ds"></label>
-                  </div>
-                  <span class="indicator">D#</span>
-                </div>
-                <div class="slide-wrap E">
-                  <div class="slide-check">
-                    <input type="checkbox" value="E" id="E" name="check" />
-                    <label for="E"></label>
-                  </div>
-                  <span class="indicator">E</span>
-                </div>
-                <div class="slide-wrap F">
-                  <div class="slide-check">
-                    <input type="checkbox" value="F" id="F" name="check" />
-                    <label for="F"></label>
-                  </div>
-                  <span class="indicator">F</span>
-                </div>
-                <div class="slide-wrap Fs">
-                  <div class="slide-check">
-                    <input type="checkbox" value="Fs" id="Fs" name="check" />
-                    <label for="Fs"></label>
-                  </div>
-                  <span class="indicator">F#</span>
-                </div>
-                <div class="slide-wrap G">
-                  <div class="slide-check">
-                    <input type="checkbox" value="G" id="G" name="check" />
-                    <label for="G"></label>
-                  </div>
-                  <span class="indicator">G</span>
-                </div>
-                <div class="slide-wrap Gs">
-                  <div class="slide-check">
-                    <input type="checkbox" value="Gs" id="Gs" name="check" />
-                    <label for="Gs"></label>
-                  </div>
-                  <span class="indicator">G#</span> 
-                </div>
-                <div class="slide-wrap A">
-                  <div class="slide-check">
-                    <input type="checkbox" value="A" id="A" name="check" />
-                    <label for="A"></label>
-                  </div>
-                  <span class="indicator">A</span>
-                </div>
-                <div class="slide-wrap As">
-                  <div class="slide-check">
-                    <input type="checkbox" value="As" id="As" name="check" />
-                    <label for="As"></label>
-                  </div>
-                  <span class="indicator">A#</span>
-                </div>
-                <div class="slide-wrap H">
-                  <div class="slide-check">
-                    <input type="checkbox" value="H" id="H" name="check" />
-                    <label for="H"></label>
-                  </div>
-                  <span class="indicator">H</span>
-                </div>
-              </div>
-            </div>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<fret-app></fret-app>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+// CONSTANTS
+// ═══════════════════════════════════════════════════════════════════════════
+
+const SHARPS = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","H"];
+const FLATS  = ["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","H"];
+// H = B in Scandinavian/German notation — kept throughout
+
+const SCALES = {
+  "Blues":              [0,3,5,6,7,10],
+  "Major":              [0,2,4,5,7,9,11],
+  "Minor":              [0,2,3,5,7,8,10],
+  "Major 7":            [0,4,7,11],
+  "Minor 7":            [0,3,7,10],
+  "Pentatonic":         [0,2,4,7,9],
+  "Pentatonic Minor":   [0,3,5,7,10],
+  "Harmonic Minor":     [0,2,3,5,7,8,11],
+  "Melodic Minor":      [0,2,3,5,7,9,11],
+  "Dorian":             [0,2,3,5,7,9,10],
+  "Phrygian":           [0,1,3,5,7,8,10],
+  "Phrygian Dominant":  [0,1,4,5,7,8,10],
+  "Lydian":             [0,2,4,6,7,9,11],
+  "Mixolydian":         [0,2,4,5,7,9,10],
+  "Locrian":            [0,1,3,5,6,8,10],
+  "Diminished":         [0,2,3,5,6,8,9,11],
+  "Dom. Diminished":    [0,1,3,4,6,7,9,10],
+  "Whole Tone":         [0,2,4,6,8,10],
+};
+
+const FRET_MARK_POSITIONS = new Set([3,5,7,9,12,15,17,19,21,24]);
+
+const INSTRUMENTS = {
+  bass4:    { label:"Bass (4)",    strings:[4,9,2,7],           frets:24 },
+  bass5:    { label:"Bass (5)",    strings:[11,4,9,2,7],        frets:24 },
+  bass6:    { label:"Bass (6)",    strings:[11,4,9,2,7,0],      frets:24 },
+  guitar:   { label:"Guitar",     strings:[4,9,2,7,11,4],      frets:22 },
+  guitar7:  { label:"7-String",   strings:[1,4,9,2,7,11,4],    frets:24 },
+  guitar8:  { label:"8-String",   strings:[10,1,4,9,2,7,11,4], frets:24 },
+  ukulele:  { label:"Ukulele",    strings:[7,0,4,9],            frets:15 },
+  banjo:    { label:"Banjo (5)",  strings:[7,2,7,11,2],        frets:22 },
+  mandolin: { label:"Mandolin",   strings:[7,2,9,4],           frets:20 },
+  custom:   { label:"Custom",     strings:[4,9,2,7],            frets:22 },
+};
+
+const TUNING_PRESETS = [
+  { group:"Standard",  id:"e_std",   label:"E standard",   guitar:[4,9,2,7,11,4],  bass:[4,9,2,7],  note:"Universal default" },
+  { group:"Standard",  id:"eb_std",  label:"Eb standard",  guitar:[3,8,1,6,10,3],  bass:[3,8,1,6],  note:"Hendrix, SRV, Guns N' Roses, Van Halen" },
+  { group:"Standard",  id:"d_std",   label:"D standard",   guitar:[2,7,0,5,9,2],   bass:[2,7,0,5],  note:"Black Sabbath (Vol. 4 era), Soundgarden, many grunge records" },
+  { group:"Standard",  id:"cs_std",  label:"C# standard",  guitar:[1,6,11,4,8,1],  bass:[1,6,11,4], note:"Alice in Chains, Soundgarden (Superunknown), Devin Townsend" },
+  { group:"Standard",  id:"c_std",   label:"C standard",   guitar:[0,5,10,3,7,0],  bass:[0,5,10,3], note:"Tool (some tracks), Sleep, Electric Wizard, Candlemass" },
+  { group:"Standard",  id:"b_std",   label:"B standard",   guitar:[11,4,9,2,6,11], bass:[11,4,9,2], note:"Meshuggah (lighter), Periphery, Devin Townsend" },
+  { group:"Standard",  id:"a_std",   label:"A standard",   guitar:[9,2,7,0,4,9],   bass:[9,2,7,0],  note:"Sunn O))), Electric Wizard, Sleep (Dopesmoker), Om" },
+  { group:"Standard",  id:"ab_std",  label:"Ab standard",  guitar:[8,1,6,11,3,8],  bass:[8,1,6,11], note:"Extreme low doom / drone territory" },
+  { group:"Drop",      id:"drop_d",  label:"Drop D",       guitar:[2,9,2,7,11,4],  bass:[2,9,2,7],  note:"Led Zeppelin, Foo Fighters, Rage Against the Machine" },
+  { group:"Drop",      id:"drop_c",  label:"Drop C",       guitar:[0,7,0,5,9,2],   bass:[0,7,0,5],  note:"Mastodon, Disturbed, Alter Bridge" },
+  { group:"Drop",      id:"drop_b",  label:"Drop B",       guitar:[11,6,11,4,8,1], bass:[11,6,11,4],note:"Slipknot, Lamb of God, Killswitch Engage" },
+  { group:"Drop",      id:"drop_a",  label:"Drop A",       guitar:[9,4,9,2,6,11],  bass:[9,4,9,2],  note:"Bring Me the Horizon (early), Volumes, After the Burial" },
+  { group:"Drop",      id:"drop_g",  label:"Drop G",       guitar:[7,2,7,0,4,9],   bass:[7,2,7,0],  note:"Extended range / djent / extreme doom" },
+  { group:"Open",      id:"open_g",  label:"Open G",       guitar:[2,7,2,7,11,2],  bass:[2,7,2,7],  note:"Keith Richards (5-str, no low E), Robert Johnson, Stones, many blues slide" },
+  { group:"Open",      id:"open_d",  label:"Open D",       guitar:[2,9,2,6,9,2],   bass:[2,9,2,6],  note:"Joni Mitchell, Derek Trucks, Bob Dylan, Neil Young" },
+  { group:"Open",      id:"open_e",  label:"Open E",       guitar:[4,11,4,8,11,4], bass:[4,11,4,8], note:"Duane Allman, Elmore James, early blues slide" },
+  { group:"Open",      id:"open_a",  label:"Open A",       guitar:[4,9,4,9,1,4],   bass:[4,9,4,9],  note:"Lap steel, many blues players" },
+  { group:"Open",      id:"open_c",  label:"Open C",       guitar:[0,7,0,5,7,0],   bass:[0,7,0,5],  note:"Drone, folk, Jimmy Page (Friends)" },
+  { group:"Open",      id:"dadgad",  label:"DADGAD",       guitar:[2,9,2,7,9,2],   bass:[2,9,2,7],  note:"Jimmy Page (Kashmir, Bron-Y-Aur), Celtic fingerstyle, Pierre Bensusan" },
+  { group:"Artist",    id:"keef",    label:"Keef (Open G 5-str)", guitar:[2,7,2,7,11,2], bass:[2,7,2,7], note:"Keith Richards — Open G with low E removed. Brown Sugar, Start Me Up, Honky Tonk Women" },
+  { group:"Artist",    id:"nst",     label:"New Standard (Fripp)", guitar:[0,7,2,9,4,7], bass:[0,7,2,9],  note:"Robert Fripp (King Crimson) — C G D A E G. Used extensively from the 80s onward" },
+  { group:"Artist",    id:"joni_pm", label:"Joni — Pink Moon",   guitar:[0,7,0,5,7,0],  bass:[0,7,0,5],  note:"Nick Drake — Open C / CGCFCE. Pink Moon, Northern Sky" },
+  { group:"Artist",    id:"joni_bl", label:"Joni — Blue",        guitar:[2,9,2,6,9,2],  bass:[2,9,2,6],  note:"Joni Mitchell (Blue era) — Open D variant. A Case of You, Little Green" },
+  { group:"Artist",    id:"joni_hej",label:"Joni — Hejira",      guitar:[2,7,0,5,7,2],  bass:[2,7,0,5],  note:"Joni Mitchell (Hejira) — DGDFCD. Coyote, Hejira" },
+  { group:"Artist",    id:"sonic1",  label:"Sonic Youth I",      guitar:[0,0,2,7,7,0],  bass:[0,0,2,7],  note:"Sonic Youth — CGDGGC. Tuning was a core compositional tool for them" },
+  { group:"Artist",    id:"sonic2",  label:"Sonic Youth II",     guitar:[0,7,2,7,7,0],  bass:[0,7,2,7],  note:"Sonic Youth — CGDGGE variant. They kept dozens of differently-tuned guitars" },
+  { group:"Artist",    id:"hedges",  label:"Hedges CGDGAE",      guitar:[0,7,2,7,9,4],  bass:[0,7,2,7],  note:"Michael Hedges — fingerstyle pioneer, radical altered tunings" },
+  { group:"Artist",    id:"wizard",  label:"Electric Wizard",    guitar:[9,2,7,0,4,9],  bass:[9,2,7,0],  note:"C standard / A standard — Dopethrone, Come My Fanatics. Crushing low end." },
+  { group:"Artist",    id:"sleep",   label:"Sleep / Matt Pike",  guitar:[0,5,10,3,7,0], bass:[0,5,10,3], note:"C standard / lower. Jerusalem / Dopesmoker era Sleep. Also Om and High on Fire" },
+  { group:"Artist",    id:"sabbath", label:"Black Sabbath",      guitar:[2,7,0,5,9,2],  bass:[2,7,0,5],  note:"D standard. Vol. 4, Sabbath Bloody Sabbath, some earlier tracks tuned even lower" },
+  { group:"Artist",    id:"meshugg", label:"Meshuggah",          guitar:[11,4,9,2,6,11], bass:[11,4,9,2],note:"B standard / drop A# on 8-string. Obzen, Catch Thirtythree. Polyrhythmic brutality." },
+  { group:"Artist",    id:"tool",    label:"Tool",               guitar:[2,7,0,5,9,2],  bass:[2,7,0,5],  note:"D standard and lower on various tracks. Aenima, Lateralus, 10,000 Days" },
+  { group:"Artist",    id:"sunn",    label:"Sunn O)))",          guitar:[9,2,7,0,4,9],  bass:[9,2,7,0],  note:"A standard and below. Drone doom. The tuning IS the instrument at this point." },
+  { group:"Artist",    id:"aldri",   label:"Aldri (bass)",                                 bass:[9,4,9,2],  note:"AEAD bass tuning — drone A on the low string. Heavy." },
+];
+
+// ───────────────────────────────────────────────────────────────────────────
+// PANEL SYSTEM
+// ───────────────────────────────────────────────────────────────────────────
+
+const PANEL_DEFS = {
+  instrument: { label:'INSTRUMENT',      variant:'bar',   tag:'fret-instrument-bar' },
+  tuning:     { label:'TUNING',          variant:'bar',   tag:'fret-tuning-bar' },
+  fretboard:  { label:'FRETBOARD',       variant:'block', tag:'fret-board' },
+  scales:     { label:'SCALES & CHORDS & NOTES', variant:'block', tag:'fret-scales' },
+};
+
+const DEFAULT_PANEL_ORDER = ['instrument','tuning','fretboard','scales'];
+
+const STORAGE_KEY = "fretulator_v2";
+
+// ═══════════════════════════════════════════════════════════════════════════
+// PERSISTENCE
+// ═══════════════════════════════════════════════════════════════════════════
+
+function loadState() {
+  try { const r = localStorage.getItem(STORAGE_KEY); if (r) return JSON.parse(r); }
+  catch(e) {}
+  return null;
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      instrument:  state.instrument,
+      scaleRoot:   state.scaleRoot,
+      activeScale: state.activeScale,
+      toggled:     [...state.toggled],
+      tunings:     state.tunings,
+      fretCount:   state.fretCount,
+      useFlats:    state.useFlats,
+      tapered:     state.tapered,
+      showBoxes:   state.showBoxes,
+      panelOrder:  state.panelOrder,
+    }));
+  } catch(e) {}
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════════════════
+
+const saved = loadState();
+
+const state = {
+  instrument:  saved?.instrument  ?? "bass4",
+  scaleRoot:   saved?.scaleRoot   ?? 0,
+  activeScale: saved?.activeScale ?? null,
+  toggled:     new Set(saved?.toggled ?? []),
+  tunings:     saved?.tunings     ?? {},
+  fretCount:   saved?.fretCount   ?? INSTRUMENTS[saved?.instrument ?? 'bass4'].frets,
+  useFlats:    saved?.useFlats    ?? false,
+  tapered:     saved?.tapered     ?? false,
+  showBoxes:   saved?.showBoxes   ?? false,
+  panelOrder:  saved?.panelOrder  ?? [...DEFAULT_PANEL_ORDER],
+  listeners:   [],
+
+  get notes() { return state.useFlats ? FLATS : SHARPS; },
+
+  get strings() {
+    return this.tunings[this.instrument] ?? [...INSTRUMENTS[this.instrument].strings];
+  },
+  set strings(arr) { this.tunings[this.instrument] = arr; },
+
+  subscribe(fn) { this.listeners.push(fn); },
+  emit() { saveState(); this.listeners.forEach(fn => fn()); },
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════════════════════════
+
+function getNoteStyle(ni) {
+  const { activeScale, toggled } = state;
+  if (activeScale) {
+    const { name, root } = activeScale;
+    const inScale = SCALES[name].some(i => (root + i) % 12 === ni);
+    const isRoot  = ni === root && inScale;
+    if (isRoot)  return { bg:'#1a5276', border:'#5dade2', text:'#aedff7', role:'root',    show:true };
+    if (inScale) return { bg:'#7b241c', border:'#c0392b', text:'#f5b7b1', role:'scale',   show:true };
+  }
+  if (toggled.has(ni)) return { bg:'#4a540a', border:'#b8cc2c', text:'#b8cc2c', role:'toggled', show:true };
+  return { show:false };
+}
+
+function noteRoleLabel(ni) {
+  const ns = getNoteStyle(ni);
+  if (!ns.show) return '';
+  const n = state.notes[ni];
+  if (ns.role === 'root')    return `${n}, root note`;
+  if (ns.role === 'scale')   return `${n}, in scale`;
+  if (ns.role === 'toggled') return `${n}, highlighted`;
+  return n;
+}
+
+function tuningString() {
+  return state.strings.map(n => state.notes[n]).join('');
+}
+
+function applyPreset(preset) {
+  let src = preset.guitar ?? preset.bass ?? [];
+  const cur = state.strings.length;
+  if (src.length !== cur) {
+    if (src.length > cur) src = src.slice(src.length - cur);
+    else { while (src.length < cur) src = [(src[0] - 5 + 12) % 12, ...src]; }
+  }
+  state.strings = [...src];
+  state.emit();
+}
+
+function _promoteToCustom() {
+  state.tunings['custom'] = [...state.strings];
+  state.instrument = 'custom';
+}
+
+const FOCUS_CSS = `:focus-visible { outline: 2px solid #5dade2; outline-offset: 2px; }`;
+
+// ═══════════════════════════════════════════════════════════════════════════
+// <fret-panel>  — draggable shell, two variants: bar | block
+//
+// bar:   [grip] [LABEL    ] [——— slotted content ———]
+// block: [grip] [LABEL ———————————————————————————]
+//        [——————— slotted content ————————————————]
+//
+// Drag is handle-only. Uses attribute-driven CSS for visual states so no
+// re-render is needed on drag events — just setAttribute/removeAttribute.
+// ═══════════════════════════════════════════════════════════════════════════
+
+const PANEL_HANDLE_CSS = `
+  .handle {
+    cursor: grab;
+    color: #2e2e2e;
+    font-size: 15px;
+    line-height: 1;
+    user-select: none;
+    flex-shrink: 0;
+    padding: 1px 3px;
+    border-radius: 2px;
+    transition: color .1s, background .1s;
+  }
+  .handle:hover  { color: #888; background: #1e1e1e; }
+  .handle:active { cursor: grabbing; color: #aaa; }
+`;
+
+class FretPanel extends HTMLElement {
+  connectedCallback() {
+    if (this.shadowRoot) return;
+    this.attachShadow({ mode: 'open' });
+    this._render();
+  }
+
+  _render() {
+    const label   = this.getAttribute('label') || '';
+    const variant = this.getAttribute('variant') || 'bar';
+    const handle  = `<span class="handle" draggable="true" aria-label="Drag to reorder ${label} panel" title="Drag to reorder">⠿</span>`;
+
+    if (variant === 'bar') {
+      this.shadowRoot.innerHTML = `
+        <style>
+          ${FOCUS_CSS}
+          :host {
+            display: block;
+            border-bottom: 1px solid #222;
+            transition: opacity .15s;
+          }
+          :host([dragging])    { opacity: .3; }
+          :host([drag-before]) { box-shadow: inset 0 3px 0 #5dade2; }
+          :host([drag-after])  { box-shadow: inset 0 -3px 0 #5dade2; }
+          .bar {
+            display: flex;
+            align-items: flex-start;
+            padding: 10px 20px;
+          }
+          .bar-label {
+            width: 160px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            padding-top: 8px;
+          }
+          ${PANEL_HANDLE_CSS}
+          .label-text {
+            font-size: 10px;
+            letter-spacing: .13em;
+            color: #555;
+            text-transform: uppercase;
+            line-height: 1;
+            padding-top: 2px;
+          }
+          .content { flex: 1; min-width: 0; }
+        </style>
+        <div class="bar">
+          <div class="bar-label">
+            ${handle}
+            <span class="label-text">${label}</span>
           </div>
+          <div class="content"><slot></slot></div>
+        </div>`;
+    } else {
+      this.shadowRoot.innerHTML = `
+        <style>
+          ${FOCUS_CSS}
+          :host {
+            display: block;
+            border-bottom: 1px solid #222;
+            transition: opacity .15s;
+          }
+          :host([dragging])    { opacity: .3; }
+          :host([drag-before]) { box-shadow: inset 0 3px 0 #5dade2; }
+          :host([drag-after])  { box-shadow: inset 0 -3px 0 #5dade2; }
+          .block-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px 0;
+          }
+          ${PANEL_HANDLE_CSS}
+          .label-text {
+            font-size: 10px;
+            letter-spacing: .13em;
+            color: #555;
+            text-transform: uppercase;
+            flex-shrink: 0;
+          }
+        </style>
+        <div class="block-header">
+          ${handle}
+          <span class="label-text">${label}</span>
         </div>
-        <div class="panel notes">
-          <div class="inner bg-panel1">
-            <div class="bd relative">
-              <h2 class="panel-title">BLUES SCALE</h2>
-              <div class="centerify" style="text-align: center;"> 
-                <p>
-                  <button class="scaleButton" data-value="Croot,C,Ds,F,Fs,G,As">C</button> 
-                  <button class="scaleButton" data-value="Csroot,Cs,E,Fs,G,Gs,H">C#</button>
-                  <button class="scaleButton" data-value="Droot,D,F,G,Gs,A,C">D</button>
-                  <button class="scaleButton" data-value="Dsroot,Ds,Fs,Gs,A,As,Cs">D#</button>
-                  <button class="scaleButton" data-value="Eroot,E,G,A,As,H,D">E</button>
-                  <button class="scaleButton" data-value="Froot,Gs,As,H,C,Ds,F">F</button>
-                  <button class="scaleButton" data-value="Fsroot,A,H,C,Cs,E,Fs">F#</button>
-                  <button class="scaleButton" data-value="Groot,G,As,C,Cs,D,F">G</button>
-                  <button class="scaleButton" data-value="Gsroot,Gs,H,Cs,D,Ds,Fs">G#</button>
-                  <button class="scaleButton" data-value="Aroot,A,C,D,Ds,E,G">A</button>
-                  <button class="scaleButton" data-value="Asroot,As,Cs,Ds,E,F,Gs">A#</button>
-                  <button class="scaleButton" data-value="Hroot,H,D,E,F,Fs,A">H</button>
-                </p>
-              </div>
-              <div class="absolute hidden">
-                <p>Chords Major</p>
-              </div>
-              <div class="centerify hidden">
-                <p>
-                  <button class="scaleButton" data-value="Croot,C,E,G">C</button>
-                  <button class="scaleButton" data-value="Croot,C,E,G,H">C7</button>
-                </p>
-              </div>
-            </div>
-          </div>
+        <slot></slot>`;
+    }
+
+    const h = this.shadowRoot.querySelector('.handle');
+    h.addEventListener('dragstart', e => {
+      e.stopPropagation();
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', this.getAttribute('panel-id'));
+      this.dispatchEvent(new CustomEvent('panel-dragstart', {
+        bubbles: true, composed: true,
+        detail: { id: this.getAttribute('panel-id') }
+      }));
+    });
+  }
+}
+customElements.define('fret-panel', FretPanel);
+
+// ═══════════════════════════════════════════════════════════════════════════
+// <fret-panels>  — drag-and-drop container
+//
+// Renders once. Drag reorders panels via insertBefore (no re-render),
+// so inner components keep their subscriptions through reorders.
+// ═══════════════════════════════════════════════════════════════════════════
+
+class FretPanels extends HTMLElement {
+  #dragging    = null;
+  #insertAfter = false;
+
+  connectedCallback() {
+    if (this.shadowRoot) return;
+    this.attachShadow({ mode: 'open' });
+    this.shadowRoot.innerHTML = `<style>:host{display:block}</style><div id="pc"></div>`;
+
+    const container = this.shadowRoot.getElementById('pc');
+    state.panelOrder.forEach(id => {
+      const def = PANEL_DEFS[id];
+      if (!def) return;
+      const panel = document.createElement('fret-panel');
+      panel.setAttribute('panel-id', id);
+      panel.setAttribute('label', def.label);
+      panel.setAttribute('variant', def.variant);
+      panel.appendChild(document.createElement(def.tag));
+      container.appendChild(panel);
+      this._listen(panel);
+    });
+  }
+
+  _panels() {
+    return [...this.shadowRoot.getElementById('pc').children];
+  }
+
+  _clearDragState() {
+    this._panels().forEach(p => {
+      p.removeAttribute('drag-before');
+      p.removeAttribute('drag-after');
+      p.removeAttribute('dragging');
+    });
+  }
+
+  _listen(panel) {
+    panel.addEventListener('panel-dragstart', e => {
+      this.#dragging = e.detail.id;
+      panel.setAttribute('dragging', '');
+    });
+
+    panel.addEventListener('dragover', e => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      if (!this.#dragging || this.#dragging === panel.getAttribute('panel-id')) return;
+
+      const r = panel.getBoundingClientRect();
+      this.#insertAfter = e.clientY > r.top + r.height / 2;
+
+      this._panels().forEach(p => { p.removeAttribute('drag-before'); p.removeAttribute('drag-after'); });
+      panel.setAttribute(this.#insertAfter ? 'drag-after' : 'drag-before', '');
+    });
+
+    panel.addEventListener('drop', e => {
+      e.preventDefault();
+      this._clearDragState();
+      const targetId = panel.getAttribute('panel-id');
+      if (this.#dragging && this.#dragging !== targetId) {
+        this._move(this.#dragging, targetId, this.#insertAfter);
+      }
+      this.#dragging = null;
+    });
+
+    panel.addEventListener('dragend', () => {
+      this._clearDragState();
+      this.#dragging = null;
+    });
+  }
+
+  _move(fromId, toId, after) {
+    const container = this.shadowRoot.getElementById('pc');
+    const panels    = this._panels();
+    const fromEl    = panels.find(p => p.getAttribute('panel-id') === fromId);
+    const toEl      = panels.find(p => p.getAttribute('panel-id') === toId);
+    if (!fromEl || !toEl) return;
+    container.insertBefore(fromEl, after ? toEl.nextSibling : toEl);
+    state.panelOrder = this._panels().map(p => p.getAttribute('panel-id'));
+    saveState();
+  }
+}
+customElements.define('fret-panels', FretPanels);
+
+// ═══════════════════════════════════════════════════════════════════════════
+// <fret-app>
+// ═══════════════════════════════════════════════════════════════════════════
+
+class FretApp extends HTMLElement {
+  connectedCallback() {
+    this.attachShadow({ mode:'open' });
+    this.shadowRoot.innerHTML = `
+      <style>
+        :host { display:block; background:#141414; min-height:100vh;
+                font-family:'IBM Plex Mono','Courier New',monospace; }
+      </style>
+      <fret-topbar></fret-topbar>
+      <main id="main-content">
+        <fret-panels></fret-panels>
+      </main>`;
+  }
+}
+customElements.define('fret-app', FretApp);
+
+// ═══════════════════════════════════════════════════════════════════════════
+// <fret-topbar>
+// ═══════════════════════════════════════════════════════════════════════════
+
+class FretTopbar extends HTMLElement {
+  connectedCallback() {
+    if (!this.shadowRoot) { this.attachShadow({ mode:'open' }); }
+    this.render();
+    state.subscribe(() => this.render());
+  }
+  render() {
+    const { fretCount, startFret, useFlats, strings } = state;
+    const endFret   = startFret + fretCount;
+
+    this.shadowRoot.innerHTML = `
+      <style>
+        ${FOCUS_CSS}
+        :host { display:block; }
+        header {
+          background:#0d0d0d; border-bottom:1px solid #333;
+          padding:10px 20px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+        }
+        h1 { font-size:15px; font-weight:400; letter-spacing:.14em; color:#d0d0d0; margin:0; flex-shrink:0; }
+        h1 em { color:#e05245; font-style:normal; }
+        .spacer { flex:1; min-width:8px; }
+        .tuning-readout { font-size:13px; color:#707070; letter-spacing:.06em; white-space:nowrap; }
+      </style>
+      <header role="banner">
+        <h1><em>FRET</em>ULATOR</h1>
+        <div class="spacer"></div>
+
+        <span class="tuning-readout" aria-label="Current tuning: ${tuningString()}" aria-live="polite">
+          ${tuningString()}
+        </span>
+      </header>`;
+  }
+}
+customElements.define('fret-topbar', FretTopbar);
+
+// ═══════════════════════════════════════════════════════════════════════════
+// <fret-instrument-bar>  — content only, no section chrome
+// ═══════════════════════════════════════════════════════════════════════════
+
+class FretInstrumentBar extends HTMLElement {
+  connectedCallback() {
+    if (!this.shadowRoot) { this.attachShadow({ mode:'open' }); }
+    this.render();
+    state.subscribe(() => this.render());
+  }
+  render() {
+    const btns = Object.entries(INSTRUMENTS).map(([key, def]) => {
+      const isOn      = state.instrument === key;
+      const hasCustom = !!state.tunings[key] && !isOn;
+      const dot = hasCustom
+        ? `<span aria-hidden="true" style="display:inline-block;width:4px;height:4px;border-radius:50%;background:#707070;margin-left:4px;vertical-align:middle;"></span>`
+        : '';
+      return `
+        <button class="ib${isOn?' on':''}" data-key="${key}"
+          aria-pressed="${isOn}"
+          aria-label="${def.label}${hasCustom?' (custom tuning saved)':''}${isOn?' — selected':''}">
+          ${def.label}${dot}
+        </button>`;
+    }).join('');
+
+    this.shadowRoot.innerHTML = `
+      <style>
+        ${FOCUS_CSS}
+        :host { display:block; }
+        .ib {
+          background:transparent; border:1px solid #2e2e2e; color:#888;
+          font-size:12px; font-family:'IBM Plex Mono',monospace; cursor:pointer;
+          padding:6px 13px; border-radius:2px; transition:all .1s; min-height:32px; white-space:nowrap;
+        }
+        .ib:hover { background:#1a1a1a; border-color:#666; color:#c0c0c0; }
+        .ib.on { background:#1e1e1e; border-color:#e05245; color:#e8e8e8; font-weight:500; }
+        .ib[data-key="custom"] { border-style:dashed; }
+        .ib[data-key="custom"].on { border-style:solid; }
+        .str-count {
+          display:flex; align-items:center; gap:4px; margin-left:4px;
+          border-left:1px solid #222; padding-left:10px;
+        }
+        .str-btn {
+          background:transparent; border:1px solid #2a2a2a; color:#666;
+          font-size:13px; font-family:'IBM Plex Mono',monospace; cursor:pointer;
+          width:26px; height:26px; border-radius:2px; transition:all .1s;
+          display:flex; align-items:center; justify-content:center; line-height:1;
+        }
+        .str-btn:hover:not(:disabled) { border-color:#555; color:#aaa; }
+        .str-btn:disabled { opacity:.3; cursor:not-allowed; }
+        .str-n { font-size:11px; color:#555; min-width:10px; text-align:center; }
+        .row { display:flex; flex-wrap:wrap; gap:4px; align-items:center; padding:4px 0; }
+      </style>
+      <div class="row" role="group" aria-label="Select instrument">
+        ${btns}
+        <div class="str-count" role="group" aria-label="String count">
+          <button class="str-btn" id="rem" aria-label="Remove a string" ${state.strings.length<=1?'disabled':''}>−</button>
+          <span class="str-n" aria-live="polite">${state.strings.length}</span>
+          <button class="str-btn" id="add" aria-label="Add a string" ${state.strings.length>=12?'disabled':''}>+</button>
         </div>
-        <div class="panel notes">
-          <div class="inner bg-panel1">
-            <div class="bd relative">
-              <h2 class="panel-title">MAJOR</h2>
-              <div class="centerify" style="text-align: center;"> 
-                <p>
-                  <button class="scaleButton" data-value="Croot,C,E,G">C</button> 
-                  <button class="scaleButton" data-value="Csroot,Cs,F,Gs">C#</button>
-                  <button class="scaleButton" data-value="Droot,D,Fs,A">D</button>
-                  <button class="scaleButton" data-value="Dsroot,Ds,G,As">D#</button>
-                  <button class="scaleButton" data-value="Eroot,E,Gs,H">E</button>
-                  <button class="scaleButton" data-value="Froot,F,A,C">F</button>
-                  <button class="scaleButton" data-value="Fsroot,Fs,As,Cs">F#</button>
-                  <button class="scaleButton" data-value="Groot,G,H,D">G</button>
-                  <button class="scaleButton" data-value="Gsroot,Gs,C,Ds">G#</button>
-                  <button class="scaleButton" data-value="Aroot,A,Cs,E">A</button>
-                  <button class="scaleButton" data-value="Asroot,As,D,F">A#</button>
-                  <button class="scaleButton" data-value="Hroot,H,Ds,Fs">H</button>
-                </p>
-              </div>
+      </div>`;
+
+    this.shadowRoot.querySelectorAll('.ib').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.instrument = btn.dataset.key;
+        state.fretCount  = INSTRUMENTS[btn.dataset.key].frets;
+        state.emit();
+      });
+    });
+    this.shadowRoot.getElementById('rem').onclick = () => {
+      if (state.strings.length > 1) {
+        if (state.instrument !== 'custom') _promoteToCustom();
+        const s = [...state.strings]; s.pop(); state.strings = s; state.emit();
+      }
+    };
+    this.shadowRoot.getElementById('add').onclick = () => {
+      if (state.strings.length < 12) {
+        if (state.instrument !== 'custom') _promoteToCustom();
+        const s = [...state.strings];
+        const interval = s.length >= 2
+          ? ((s[s.length-1] - s[s.length-2] + 12) % 12) || 5
+          : 5;
+        s.push((s[s.length-1] + interval) % 12);
+        state.strings = s; state.emit();
+      }
+    };
+  }
+}
+customElements.define('fret-instrument-bar', FretInstrumentBar);
+
+// ═══════════════════════════════════════════════════════════════════════════
+// <fret-tuning-bar>  — content only
+// ═══════════════════════════════════════════════════════════════════════════
+
+class FretTuningBar extends HTMLElement {
+  connectedCallback() {
+    if (!this.shadowRoot) { this.attachShadow({ mode:'open' }); }
+    this.render();
+    state.subscribe(() => this.render());
+  }
+  render() {
+    const curStr = JSON.stringify(state.strings);
+    const matchedPreset = TUNING_PRESETS.find(p => {
+      let src = p.guitar ?? p.bass ?? [];
+      const cur = state.strings.length;
+      if (src.length !== cur) {
+        if (src.length > cur) src = src.slice(src.length - cur);
+        else { while (src.length < cur) src = [(src[0]-5+12)%12,...src]; }
+      }
+      return JSON.stringify(src) === curStr;
+    });
+
+    const groups = {};
+    TUNING_PRESETS.forEach(p => { (groups[p.group] ??= []).push(p); });
+    const optgroups = Object.entries(groups).map(([grp, presets]) =>
+      `<optgroup label="${grp}">
+        ${presets.map(p => `<option value="${p.id}"${p.id === matchedPreset?.id ? ' selected' : ''}>${p.label} — ${p.note}</option>`).join('')}
+      </optgroup>`
+    ).join('');
+
+    this.shadowRoot.innerHTML = `
+      <style>
+        ${FOCUS_CSS}
+        :host { display:block; }
+        select {
+          background:#1a1a1a; border:1px solid #444; color:#c8c8c8;
+          font-size:12px; font-family:'IBM Plex Mono',monospace;
+          padding:6px 28px 6px 10px; border-radius:2px; cursor:pointer;
+          min-height:34px; min-width:200px;
+          appearance:none; -webkit-appearance:none;
+          background-image:url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+          background-repeat:no-repeat; background-position:right 10px center;
+        }
+        select optgroup { color:#888; font-size:11px; }
+        select option   { color:#c8c8c8; background:#1a1a1a; }
+        .row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:4px 0; }
+        .reset {
+          background:transparent; border:1px solid #2a2a2a; color:#555;
+          font-size:11px; font-family:'IBM Plex Mono',monospace; cursor:pointer;
+          padding:5px 12px; border-radius:2px; transition:all .1s; min-height:32px;
+        }
+        .reset:hover { border-color:#555; color:#888; }
+      </style>
+      <div class="row">
+        <label style="position:absolute;left:-9999px" for="tuning-preset-sel">Select tuning preset</label>
+        <select id="tuning-preset-sel">
+          <option value=""${!matchedPreset ? ' selected' : ''}>— custom tuning —</option>
+          ${optgroups}
+        </select>
+        ${state.tunings[state.instrument] ? `
+        <button class="reset" id="reset-tuning" aria-label="Reset to default tuning for this instrument">
+          reset tuning
+        </button>` : ''}
+      </div>`;
+
+    this.shadowRoot.getElementById('tuning-preset-sel').addEventListener('change', e => {
+      const preset = TUNING_PRESETS.find(p => p.id === e.target.value);
+      if (preset) applyPreset(preset);
+    });
+    this.shadowRoot.getElementById('reset-tuning')?.addEventListener('click', () => {
+      delete state.tunings[state.instrument]; state.emit();
+    });
+  }
+}
+customElements.define('fret-tuning-bar', FretTuningBar);
+
+// ═══════════════════════════════════════════════════════════════════════════
+// <fret-board>  — content only
+// ═══════════════════════════════════════════════════════════════════════════
+
+class FretBoard extends HTMLElement {
+  connectedCallback() {
+    if (!this.shadowRoot) { this.attachShadow({ mode:'open' }); }
+    this.render();
+    state.subscribe(() => this.render());
+  }
+
+  render() {
+    const CELL_H=52, NUT_W=12, LEFT_PAD=66, TOP_PAD=38;
+    const MIN_CELL  = 28;
+    const strings   = state.strings;
+    const numS      = strings.length;
+    const fretCount = state.fretCount;
+    const startFret = 0;
+    const notes     = state.notes;
+    const tapered   = state.tapered;
+
+    const TAPER_RATIO   = 1 / Math.pow(2, 1/12);
+    const TAPER_SOFTEN  = 0.72;
+    const BASE_W        = 66;
+
+    function fretSlotWidth(fretNum) {
+      const truW = BASE_W * Math.pow(TAPER_RATIO, fretNum - 1);
+      return tapered
+        ? Math.max(MIN_CELL, BASE_W * (1 - TAPER_SOFTEN) + truW * TAPER_SOFTEN)
+        : BASE_W;
+    }
+
+    const xPos = [0];
+    for (let i = 0; i < fretCount; i++) {
+      xPos.push(xPos[i] + fretSlotWidth(startFret + i + 1));
+    }
+    const boardW = NUT_W + xPos[fretCount];
+    const svgW   = LEFT_PAD + boardW + 4;
+    const svgH   = TOP_PAD + numS * CELL_H + 6;
+
+    const slotCX = i => LEFT_PAD + NUT_W + xPos[i] + (xPos[i+1] - xPos[i]) / 2;
+
+    const scaleDesc = state.activeScale
+      ? `${notes[state.activeScale.root]} ${state.activeScale.name} highlighted.`
+      : 'No scale selected.';
+    const svgTitle = `Fretboard. ${numS} strings. ${fretCount} frets. ${scaleDesc}`;
+
+    const fretNums = Array.from({length:fretCount},(_,i)=> {
+      const f      = startFret + i + 1;
+      const isMark = FRET_MARK_POSITIONS.has(f);
+      return `<text x="${slotCX(i)}" y="${TOP_PAD-13}"
+        text-anchor="middle" font-size="12" aria-hidden="true"
+        fill="${isMark?'#e05245':'#707070'}"
+        font-family="IBM Plex Mono,monospace"
+        font-weight="${isMark?'500':'300'}">${f}</text>`;
+    }).join('');
+
+    const midY = TOP_PAD + Math.floor(numS/2)*CELL_H;
+    const markerDots = Array.from({length:fretCount},(_,i)=>{
+      const f = startFret + i + 1;
+      if (!FRET_MARK_POSITIONS.has(f)) return '';
+      const cx = slotCX(i);
+      return f % 12 === 0
+        ? `<circle cx="${cx-7}" cy="${midY}" r="3" fill="#333" aria-hidden="true"/>
+           <circle cx="${cx+7}" cy="${midY}" r="3" fill="#333" aria-hidden="true"/>`
+        : `<circle cx="${cx}" cy="${midY}" r="3" fill="#333" aria-hidden="true"/>`;
+    }).join('');
+
+    const fretLines = Array.from({length:fretCount+1},(_,i)=> {
+      const x = LEFT_PAD + NUT_W + xPos[i];
+      return `<line x1="${x}" y1="${TOP_PAD}" x2="${x}" y2="${TOP_PAD+numS*CELL_H}"
+        stroke="${i===0?'#6a5030':'#2e2010'}"
+        stroke-width="${i===0?3:1}" aria-hidden="true"/>`;
+    }).join('');
+
+    const stringSVG = strings.map((openNote, si) => {
+      const y        = TOP_PAD + si*CELL_H + CELL_H/2;
+      const thick    = 0.6 + (numS-1-si) * (numS > 4 ? 0.22 : 0.32);
+      const strLabel = `String ${si+1}, open ${notes[openNote]}`;
+
+      const openDot = (() => {
+        const ns = getNoteStyle(openNote);
+        return ns.show ? `<circle cx="${LEFT_PAD+NUT_W/2}" cy="${y}" r="4" fill="${ns.bg}" aria-hidden="true"/>` : '';
+      })();
+
+      const options = notes.map((n,ni) =>
+        `<option value="${ni}"${ni===openNote?' selected':''}>${n}</option>`
+      ).join('');
+
+      const dots = Array.from({length:fretCount},(_,fi) => {
+        const fret = startFret + fi + 1;
+        const ni   = (openNote + fret) % 12;
+        const ns   = getNoteStyle(ni);
+        if (!ns.show) return '';
+        const cx    = slotCX(fi);
+        const slotW = xPos[fi+1] - xPos[fi];
+        const r     = Math.min(17, Math.max(10, slotW * 0.42));
+        const fs    = notes[ni].length > 1 ? (r < 13 ? '8' : '10') : (r < 13 ? '9' : '12');
+        return `
+          <g role="img" aria-label="Fret ${fret}: ${noteRoleLabel(ni)}">
+            <circle cx="${cx}" cy="${y}" r="${r}" fill="${ns.bg}" stroke="${ns.border}" stroke-width="1.5"/>
+            <text x="${cx}" y="${y}" text-anchor="middle" dominant-baseline="central"
+              font-size="${fs}" font-weight="500" fill="${ns.text}"
+              font-family="IBM Plex Mono,monospace" aria-hidden="true"
+              style="pointer-events:none">${notes[ni]}</text>
+          </g>`;
+      }).join('');
+
+      return `
+        <g role="row" aria-label="${strLabel}">
+          <line x1="${LEFT_PAD+NUT_W}" y1="${y}" x2="${LEFT_PAD+boardW}" y2="${y}"
+            stroke="#5a3a10" stroke-width="${thick}" aria-hidden="true"/>
+          ${openDot}
+          <foreignObject x="0" y="${y-17}" width="${LEFT_PAD-2}" height="34">
+            <div xmlns="http://www.w3.org/1999/xhtml"
+                 style="display:flex;align-items:center;justify-content:flex-end;height:34px;padding-right:6px">
+              <label style="position:absolute;left:-9999px" for="str-sel-${si}">${strLabel} tuning</label>
+              <select id="str-sel-${si}" data-si="${si}"
+                style="background:#1a1a1a;border:1px solid #555;color:#c8c8c8;
+                       font-size:12px;font-family:'IBM Plex Mono',monospace;
+                       cursor:pointer;padding:2px;border-radius:2px;min-height:28px;width:46px;">
+                ${options}
+              </select>
             </div>
-          </div>
+          </foreignObject>
+          ${dots}
+        </g>`;
+    }).join('');
+
+    const BOX_DEFS = [
+      { offset:0,  fill:'rgba(93,173,226,0.09)',  line:'rgba(93,173,226,0.5)'  },
+      { offset:3,  fill:'rgba(39,174,96,0.09)',   line:'rgba(39,174,96,0.5)'   },
+      { offset:5,  fill:'rgba(230,126,34,0.09)',  line:'rgba(230,126,34,0.5)'  },
+      { offset:7,  fill:'rgba(155,89,182,0.09)',  line:'rgba(155,89,182,0.5)'  },
+      { offset:10, fill:'rgba(241,196,15,0.09)',  line:'rgba(241,196,15,0.5)'  },
+    ];
+    const boxRects = state.showBoxes ? (() => {
+      const lowestOpen = state.strings[0];
+      const rootF = (state.scaleRoot - lowestOpen + 12) % 12;
+      const BOX_SPAN = 4;
+      const H = numS * CELL_H;
+      return BOX_DEFS.flatMap((box, bi) => {
+        const out = [];
+        for (let oct = 0; oct <= 2; oct++) {
+          const fStart = rootF + box.offset + oct * 12;
+          const fEnd   = fStart + BOX_SPAN;
+          if (fStart >= fretCount) break;
+          if (fEnd <= 0) continue;
+          const x1 = fStart <= 0 ? LEFT_PAD : LEFT_PAD + NUT_W + xPos[Math.max(0, fStart - 1)];
+          const x2 = LEFT_PAD + NUT_W + xPos[Math.min(fEnd, fretCount)];
+          const w  = x2 - x1;
+          out.push(
+            `<rect x="${x1}" y="${TOP_PAD}" width="${w}" height="${H}" fill="${box.fill}" aria-hidden="true"/>` +
+            `<line x1="${x1}" y1="${TOP_PAD}" x2="${x1}" y2="${TOP_PAD+H}" stroke="${box.line}" stroke-width="1.5" aria-hidden="true"/>` +
+            `<text x="${x1+4}" y="${TOP_PAD+H-6}" font-size="9" fill="${box.line}" font-family="IBM Plex Mono,monospace" aria-hidden="true">${bi+1}</text>`
+          );
+        }
+        return out;
+      }).join('');
+    })() : '';
+
+    this.shadowRoot.innerHTML = `
+      <style>
+        ${FOCUS_CSS}
+        :host { display:block; }
+        .toolbar {
+          display: flex; align-items: center; justify-content: space-between;
+          padding: 10px 20px 0; gap: 8px;
+        }
+        .fret-range {
+          display: flex; align-items: center; gap: 6px;
+        }
+        .lbl { font-size: 11px; color: #555; letter-spacing: .1em; white-space: nowrap; }
+        .fc-btn {
+          background: transparent; border: 1px solid #2a2a2a; color: #666;
+          font-size: 13px; font-family: 'IBM Plex Mono', monospace; cursor: pointer;
+          width: 26px; height: 26px; border-radius: 2px; transition: all .1s;
+          display: flex; align-items: center; justify-content: center; line-height: 1;
+        }
+        .fc-btn:hover:not(:disabled) { border-color: #555; color: #aaa; }
+        .fc-btn:disabled { opacity: .3; cursor: not-allowed; }
+        .fc-n { font-size: 12px; color: #888; min-width: 24px; text-align: center; }
+        .view-toggles { display: flex; gap: 6px; }
+        .tb-btn {
+          background: transparent; border: 1px solid #333; color: #666;
+          font-size: 11px; font-family: 'IBM Plex Mono', monospace; cursor: pointer;
+          padding: 4px 10px; border-radius: 2px; transition: all .1s; white-space: nowrap;
+        }
+        .tb-btn:hover { border-color: #666; color: #aaa; background: #1a1a1a; }
+        .tb-btn.on { border-color: #e05245; color: #e05245; background: #1a1a1a; }
+        .wrap { padding: 8px 20px 4px; overflow-x: auto; }
+        svg { display: block; }
+        select:focus-visible { outline: 2px solid #5dade2; outline-offset: 1px; }
+      </style>
+      <div class="toolbar">
+        <div class="fret-range" role="group" aria-label="Fret count">
+          <span class="lbl">FRETS</span>
+          <button class="fc-btn" id="fc-dec" aria-label="Fewer frets" ${fretCount<=4?'disabled':''}>−</button>
+          <span class="fc-n" aria-live="polite">${fretCount}</span>
+          <button class="fc-btn" id="fc-inc" aria-label="More frets" ${fretCount>=28?'disabled':''}>+</button>
         </div>
-        <div class="panel notes">
-          <div class="inner bg-panel1">
-            <div class="bd relative">
-              <h2 class="panel-title">MINOR</h2>
-              <div class="centerify" style="text-align: center;"> 
-                <p>
-                  <button class="scaleButton" data-value="Croot,C,Ds,G">C</button> 
-                  <button class="scaleButton" data-value="Csroot,Cs,E,Gs">C#</button>
-                  <button class="scaleButton" data-value="Droot,D,F,A">D</button>
-                  <button class="scaleButton" data-value="Dsroot,Ds,Fs,As">D#</button>
-                  <button class="scaleButton" data-value="Eroot,E,G,H">E</button>
-                  <button class="scaleButton" data-value="Froot,F,Gs,C">F</button>
-                  <button class="scaleButton" data-value="Fsroot,Fs,A,Cs">F#</button>
-                  <button class="scaleButton" data-value="Groot,G,As,D">G</button>
-                  <button class="scaleButton" data-value="Gsroot,Gs,H,Ds">G#</button>
-                  <button class="scaleButton" data-value="Aroot,A,C,E">A</button>
-                  <button class="scaleButton" data-value="Asroot,As,Cs,F">A#</button>
-                  <button class="scaleButton" data-value="Hroot,H,D,Fs">H</button>
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="panel notes">
-          <div class="inner bg-panel1">
-            <div class="bd relative">
-              <h2 class="panel-title">MAJOR 7</h2>
-              <div class="centerify" style="text-align: center;"> 
-                <p>
-				  <button class="scaleButton" data-value="Croot,C,E,G,H">C</button> 
-                  <button class="scaleButton" data-value="Csroot,Cs,F,Gs,C">C#</button>
-                  <button class="scaleButton" data-value="Droot,D,Fs,A,Cs">D</button>
-                  <button class="scaleButton" data-value="Dsroot,Ds,G,As,D">D#</button>
-                  <button class="scaleButton" data-value="Eroot,E,Gs,H,Ds">E</button>
-                  <button class="scaleButton" data-value="Froot,F,A,C,E">F</button>
-                  <button class="scaleButton" data-value="Fsroot,Fs,As,Cs,F">F#</button>
-                  <button class="scaleButton" data-value="Groot,G,H,D,Fs">G</button>
-                  <button class="scaleButton" data-value="Gsroot,Gs,C,Ds,G">G#</button>
-                  <button class="scaleButton" data-value="Aroot,A,Cs,E,Gs">A</button>
-                  <button class="scaleButton" data-value="Asroot,As,D,F,A">A#</button>
-                  <button class="scaleButton" data-value="Hroot,H,Ds,Fs,H">H</button>
-                </p>
-              </div>
-            </div>
-          </div>
+        <div class="view-toggles">
+          <button class="tb-btn${state.useFlats ? ' on' : ''}" id="flat-toggle"
+            aria-pressed="${state.useFlats}"
+            aria-label="${state.useFlats ? 'Using flats, click for sharps' : 'Using sharps, click for flats'}">
+            ${state.useFlats ? '♭ flats' : '♯ sharps'}
+          </button>
+          <button class="tb-btn${state.tapered ? ' on' : ''}" id="taper-toggle"
+            aria-pressed="${state.tapered}"
+            aria-label="${state.tapered ? 'Tapered spacing, click for equal' : 'Equal spacing, click for tapered'}">
+            ${state.tapered ? '⌇ tapered' : '⌇ equal'}
+          </button>
+          <button class="tb-btn${state.showBoxes ? ' on' : ''}" id="boxes-toggle"
+            aria-pressed="${state.showBoxes}"
+            aria-label="${state.showBoxes ? 'Hide pentatonic boxes' : 'Show pentatonic boxes'}">
+            boxes
+          </button>
         </div>
       </div>
-    </div>
-    <script src="js/fretulator.js"></script>
-  </body>
+      <div class="wrap">
+        <svg width="${svgW}" height="${svgH}" style="min-width:${svgW}px"
+             role="img" aria-label="${svgTitle}">
+          <title>${svgTitle}</title>
+          ${fretNums}
+          <rect x="${LEFT_PAD}" y="${TOP_PAD}" width="${boardW}" height="${numS*CELL_H}"
+            fill="#1c1205" rx="2" aria-hidden="true"/>
+          <rect x="${LEFT_PAD}" y="${TOP_PAD}" width="${NUT_W}" height="${numS*CELL_H}" fill="#3a2810" aria-hidden="true"/>
+          ${boxRects}
+          ${fretLines}
+          ${markerDots}
+          ${stringSVG}
+        </svg>
+      </div>`;
+
+    this.shadowRoot.getElementById('fc-dec').onclick = () => {
+      if (state.fretCount > 4) { state.fretCount--; state.emit(); }
+    };
+    this.shadowRoot.getElementById('fc-inc').onclick = () => {
+      if (state.fretCount < 28) { state.fretCount++; state.emit(); }
+    };
+    this.shadowRoot.getElementById('flat-toggle').onclick   = () => { state.useFlats  = !state.useFlats;  state.emit(); };
+    this.shadowRoot.getElementById('taper-toggle').onclick  = () => { state.tapered   = !state.tapered;   state.emit(); };
+    this.shadowRoot.getElementById('boxes-toggle').onclick  = () => { state.showBoxes = !state.showBoxes; state.emit(); };
+
+    this.shadowRoot.querySelectorAll('select[data-si]').forEach(sel => {
+      sel.addEventListener('change', e => {
+        const arr = [...state.strings];
+        arr[+e.target.dataset.si] = +e.target.value;
+        state.strings = arr; state.emit();
+      });
+    });
+  }
+}
+customElements.define('fret-board', FretBoard);
+
+// ═══════════════════════════════════════════════════════════════════════════
+// <fret-note-toggles>  — content only
+// ═══════════════════════════════════════════════════════════════════════════
+
+class FretNoteToggles extends HTMLElement {
+  connectedCallback() {
+    if (!this.shadowRoot) { this.attachShadow({ mode:'open' }); }
+    this.render();
+    state.subscribe(() => this.render());
+  }
+  render() {
+    const btns = state.notes.map((n,i) => {
+      const on = state.toggled.has(i);
+      return `
+        <button class="nb${on?' on':''}" data-i="${i}"
+          aria-pressed="${on}"
+          aria-label="${n}${on?' — highlighted, click to remove':' — click to highlight on fretboard'}">
+          ${n}
+        </button>`;
+    }).join('');
+
+    this.shadowRoot.innerHTML = `
+      <style>
+        ${FOCUS_CSS}
+        :host { display:block; }
+        .nb {
+          display:inline-flex; align-items:center; justify-content:center;
+          width:34px; height:34px; border-radius:50%;
+          border:1px solid #555; background:#222; color:#c0c0c0;
+          font-size:11px; cursor:pointer; font-family:'IBM Plex Mono',monospace;
+          transition:background .1s,border-color .1s; margin:2px;
+        }
+        .nb:hover { background:#2c2c2c; border-color:#888; }
+        .nb.on { background:#4a540a; border-color:#b8cc2c; color:#b8cc2c; font-weight:500; }
+        .row { display:flex; flex-wrap:nowrap; padding:4px 0; }
+      </style>
+      <div class="row" role="group" aria-label="Highlight notes">${btns}</div>`;
+
+    this.shadowRoot.querySelectorAll('.nb').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = +btn.dataset.i;
+        state.toggled.has(i) ? state.toggled.delete(i) : state.toggled.add(i);
+        state.emit();
+      });
+    });
+  }
+}
+customElements.define('fret-note-toggles', FretNoteToggles);
+
+// ═══════════════════════════════════════════════════════════════════════════
+// <fret-scales>  — content only (section-head provided by <fret-panel>)
+// ═══════════════════════════════════════════════════════════════════════════
+
+class FretScales extends HTMLElement {
+  connectedCallback() {
+    if (!this.shadowRoot) { this.attachShadow({ mode:'open' }); }
+    this.render();
+    state.subscribe(() => this.render());
+  }
+  render() {
+    const notes   = state.notes;
+    const hasActive = state.activeScale || state.toggled.size > 0;
+
+    const notesRowBtns = notes.map((n,i) => {
+      const on = state.toggled.has(i);
+      return `<button class="snb${on?' nt-on':''}" data-toggle="${i}"
+        aria-pressed="${on}"
+        aria-label="${n}${on?' — highlighted, click to remove':' — click to highlight on fretboard'}">
+        ${n}</button>`;
+    }).join('');
+
+    const rootBtns = notes.map((n,i) => {
+      const on = state.scaleRoot === i;
+      return `<button class="snb${on?' rb-on':' rb-off'}" data-root="${i}"
+        aria-pressed="${on}"
+        aria-label="${n}${on?' — current root':' — set as root note'}">
+        ${n}</button>`;
+    }).join('');
+
+    const rows = Object.entries(SCALES).map(([name, intervals]) => {
+      const isOn = state.activeScale?.name===name && state.activeScale?.root===state.scaleRoot;
+      const sset = new Set(intervals.map(i => (state.scaleRoot+i)%12));
+      const noteBtns = notes.map((_,ni) => {
+        const ins = sset.has(ni);
+        const isr = isOn && ni===state.scaleRoot && ins;
+        const cls = isr ? 'snb isr' : ins ? 'snb ins' : 'snb';
+        const lbl = isr
+          ? `${notes[ni]}, root of ${name} — click to activate`
+          : ins
+          ? `${notes[ni]}, in ${name} — click to set root and activate`
+          : `${notes[ni]}, not in ${name}`;
+        return `<button class="${cls}" data-name="${name}" data-ni="${ni}"
+          aria-label="${lbl}" ${!ins?'tabindex="-1" aria-disabled="true"':''}>
+          ${notes[ni]}</button>`;
+      }).join('');
+      return `
+        <div class="sr" role="row">
+          <button class="sn${isOn?' on':''}" data-name="${name}"
+            aria-pressed="${isOn}"
+            aria-label="${name}${isOn?' — active, click to deactivate':' — click to highlight on fretboard'}">
+            ${name.toUpperCase()}
+          </button>
+          <div role="group" aria-label="${name} notes">${noteBtns}</div>
+        </div>`;
+    }).join('');
+
+    this.shadowRoot.innerHTML = `
+      <style>
+        ${FOCUS_CSS}
+        :host { display:block; }
+        .grid { padding:6px 20px 10px 44px; overflow-x:auto; }
+        .snb {
+          display:inline-flex; align-items:center; justify-content:center;
+          width:34px; height:34px; border-radius:50%;
+          border:1px solid #2a2a2a; background:#1a1a1a; color:#4a4a4a;
+          font-size:11px; cursor:default; font-family:'IBM Plex Mono',monospace;
+          margin:2px; transition:all .08s; flex-shrink:0;
+        }
+        .nt-on { background:#4a540a; border-color:#b8cc2c; color:#b8cc2c; cursor:pointer; font-weight:500; }
+        .nt-on:hover { background:#5a6510; }
+        .rb-off { border-color:#444; color:#888; background:#1e1e1e; cursor:pointer; }
+        .rb-off:hover { background:#2a2a2a; border-color:#777; color:#c0c0c0; }
+        .rb-on { background:#c0392b; border-color:#e05245; color:#fff; cursor:pointer; font-weight:500; }
+        .rb-on:hover { background:#d44235; }
+        .snb[aria-disabled="true"] { pointer-events:none; }
+        .snb.ins { border-color:#555; color:#c0c0c0; background:#222; cursor:pointer; }
+        .snb.ins:hover { background:#2c2c2c; border-color:#888; }
+        .snb.isr { background:#c0392b; border-color:#e05245; color:#fff; cursor:pointer; font-weight:500; }
+        .snb.isr:hover { background:#d44235; }
+        .notes-row {
+          display:flex; align-items:center; padding:4px 0 6px;
+          border-bottom:1px solid #2a2a2a; flex-wrap:nowrap;
+        }
+        .notes-row .snb { cursor:pointer; }
+        .notes-row .snb:not(.nt-on):hover { background:#2c2c2c; border-color:#888; color:#c0c0c0; }
+        .root-row {
+          display:flex; align-items:center; padding:6px 0 8px;
+          border-bottom:2px solid #2e2e2e; margin-bottom:2px; flex-wrap:nowrap;
+        }
+        .row-label {
+          width:120px; flex-shrink:0;
+          font-size:10px; letter-spacing:.1em; color:#555; text-transform:uppercase;
+        }
+        .clear-btn {
+          margin-left:8px; background:transparent; border:1px solid #7b241c; color:#c0392b;
+          font-size:11px; font-family:'IBM Plex Mono',monospace; cursor:pointer;
+          padding:4px 10px; border-radius:2px; transition:all .1s; white-space:nowrap; flex-shrink:0;
+        }
+        .clear-btn:hover { background:#2a0a0a; border-color:#e05245; }
+        .sr {
+          display:flex; align-items:center; padding:3px 0;
+          border-top:1px solid #1e1e1e; flex-wrap:nowrap;
+        }
+        .sr:last-child { padding-bottom:4px; }
+        .sn {
+          background:transparent; border:none; color:#555;
+          font-size:11px; letter-spacing:.06em; font-family:'IBM Plex Mono',monospace;
+          cursor:pointer; width:120px; flex-shrink:0; text-align:left; padding:4px 0;
+          transition:color .1s; min-height:34px;
+        }
+        .sn:hover { color:#d0d0d0; }
+        .sn.on { color:#e05245; font-weight:500; }
+      </style>
+
+      <section class="grid" aria-labelledby="scales-lbl">
+        <span id="scales-lbl" style="position:absolute;left:-9999px">Scales, chords and notes</span>
+
+        <div class="notes-row" role="group" aria-label="Highlight individual notes">
+          <span class="row-label" aria-hidden="true">NOTES</span>
+          ${notesRowBtns}
+        </div>
+
+        <div class="root-row" role="group" aria-label="Root note">
+          <span class="row-label" aria-hidden="true">ROOT</span>
+          ${rootBtns}
+          ${hasActive ? `<button class="clear-btn" id="clear-all" aria-label="Clear active scale and highlighted notes">clear</button>` : ''}
+        </div>
+
+        <div role="table" aria-label="Scale patterns">${rows}</div>
+      </section>`;
+
+    this.shadowRoot.getElementById('clear-all')?.addEventListener('click', () => {
+      state.activeScale = null; state.toggled.clear(); state.emit();
+    });
+    this.shadowRoot.querySelectorAll('.snb[data-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = +btn.dataset.toggle;
+        state.toggled.has(i) ? state.toggled.delete(i) : state.toggled.add(i);
+        state.emit();
+      });
+    });
+    this.shadowRoot.querySelectorAll('.snb[data-root]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.scaleRoot = +btn.dataset.root;
+        if (state.activeScale) state.activeScale.root = +btn.dataset.root;
+        state.emit();
+      });
+    });
+    this.shadowRoot.querySelectorAll('.sn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name    = btn.dataset.name;
+        const already = state.activeScale?.name===name && state.activeScale?.root===state.scaleRoot;
+        state.activeScale = already ? null : { name, root: state.scaleRoot };
+        state.emit();
+      });
+    });
+    this.shadowRoot.querySelectorAll('.snb[data-name]:not([aria-disabled])').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.scaleRoot   = +btn.dataset.ni;
+        state.activeScale = { name:btn.dataset.name, root:+btn.dataset.ni };
+        state.emit();
+      });
+    });
+  }
+}
+customElements.define('fret-scales', FretScales);
+</script>
+</body>
 </html>
